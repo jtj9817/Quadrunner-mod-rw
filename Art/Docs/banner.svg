@@ -1,0 +1,282 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400">
+<!-- README banner. Built only from Quadrunner's own SVG textures (Art/Textures) and the Preview palette; export: inkscape Art/Docs/banner.svg -o docs/banner.png -->
+<rect width="1280" height="400" fill="#202e38"/>
+<path d="M0 118H1280 M0 318H1280 M560 0V400" stroke="#324854" stroke-width="1"/>
+<path d="m1000 30 22 22h236 M36 336h1208" fill="none" stroke="#597987" stroke-width="2"/>
+<text x="44" y="70" fill="#70ddd9" font-family="DejaVu Sans,sans-serif" font-size="17" letter-spacing="5">ROBOTIC COLONY SUPPORT</text>
+<text x="38" y="170" fill="#e5eeea" font-family="DejaVu Sans,sans-serif" font-size="74" font-weight="bold" letter-spacing="2">QUADRUNNER</text>
+<text x="44" y="212" fill="#a7bec5" font-family="DejaVu Sans,sans-serif" font-size="19">Stable-dispatched sci-fi robodogs for RimWorld 1.6</text>
+<g font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="bold" letter-spacing="1"><text x="44" y="262" fill="#e5b367">HAUL · CLEAN · RIDE</text><text x="44" y="290" fill="#ec5a68">RESCUE · FIREFIGHT</text><text x="260" y="262" fill="#f0b773">DEFEND · TIERS 1–4</text><text x="260" y="290" fill="#70ddd9">CORE + HARMONY</text></g>
+<text x="640" y="372" fill="#a7bec5" font-family="DejaVu Sans,sans-serif" font-size="13" letter-spacing="3" text-anchor="middle">HEARTHLINE ROBOTICS · “A GOOD DOG FOR A BAD WORLD.”</text>
+<svg x="790" y="22" width="290" height="290" viewBox="0 0 384 384">
+  <!-- Stable, south -->
+<!-- Three-by-two docking station. Live dog icons and occupancy lamps are drawn by Building_Stable. -->
+  <g transform="rotate(0 192 192)">
+  <g stroke="#17232c" stroke-width="5" stroke-linejoin="round">
+    <path d="M13 80 32 66H352L371 80V303L352 319H32L13 303Z" fill="#526a77"/>
+    <path d="M27 103H357V292H27Z" fill="#303f4a"/>
+    <path d="M38 153H346V289H38Z" fill="#647a81"/>
+    <path d="M46 164H338V280H46Z" fill="#7c9194"/>
+    <path d="M48 179H336 M48 260H336" stroke="#435b68" stroke-width="3"/>
+    <path d="M132 166V278 M252 166V278" stroke="#b0c1bb" stroke-width="3"/>
+    <path d="M21 75H363V142H21Z" fill="#adc1c4"/>
+    <path d="M31 85H353V105H31Z" fill="#d2ddda" stroke="none"/>
+    <path d="M31 119H353V134H31Z" fill="#3b5362"/>
+    <path d="M59 113H109 M167 113H217 M275 113H325" stroke="#567078" stroke-width="5"/>
+    <path d="M58 147V169 M111 147V169 M167 147V169 M218 147V169 M276 147V169 M328 147V169" stroke="#e2ac54" stroke-width="8"/>
+    <path d="M16 153H38V278H16Z M346 153H368V278H346Z" fill="#b1c1c1"/>
+    <path d="M19 179H35 M19 202H35 M19 225H35 M19 248H35 M349 179H365 M349 202H365 M349 225H365 M349 248H365" stroke="#526d79"/>
+    <path d="M31 294H353V309H31Z" fill="#b5bfb1"/>
+    <path d="m48 295 12 13 m18-13 12 13 m18-13 12 13 m144-13 12 13 m18-13 12 13 m18-13 12 13" stroke="#dfad57" stroke-width="9"/>
+    <path d="M160 294H224V309H160Z" fill="#374f5d"/>
+    <path d="M174 300H210" stroke="#6be1e1" stroke-width="4"/>
+  </g>
+  </g>
+</svg>
+
+<svg x="600" y="160" width="158" height="158" viewBox="0 0 128 128">
+  <!-- Quadrunner, east -->
+<!-- Quadrunner, east. Cyan optics; cargo saddle. West mirrors east in game. -->
+  <g stroke="#17232c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <g>
+      <path d="M38 67 32 83 36 103 48 103 43 83 51 69" fill="#384852"/>
+    </g>
+    <g>
+      <path d="M76 66 70 85 77 103 89 103 82 83 88 68" fill="#384852"/>
+    </g>
+    <g>
+      <path d="M35 70 31 86 39 104 34 108 51 108 50 101 42 84 49 72" fill="#6c8390"/>
+      <path d="M38 89 44 100" stroke="#dce9e9" stroke-width="5"/>
+      <circle cx="37" cy="86" r="5" fill="#31444e"/><circle cx="37" cy="86" r="1.5" fill="#e9ac4a" stroke="none"/>
+    </g>
+    <g>
+      <path d="M77 69 75 87 85 102 81 108 99 108 97 100 87 84 90 70" fill="#6c8390"/>
+      <path d="M81 91 89 101" stroke="#dce9e9" stroke-width="5"/>
+      <circle cx="80" cy="86" r="5" fill="#31444e"/><circle cx="80" cy="86" r="1.5" fill="#e9ac4a" stroke="none"/>
+    </g>
+    <g>
+      <path d="M29 62 17 52 15 38 21 35 24 48 36 53" fill="#5f7781"/>
+      <circle cx="18" cy="36" r="4" fill="#e9ac4a"/>
+      <path d="M27 53 40 44 75 44 90 54 87 76 39 79 25 69Z" fill="#a4bcc6"/>
+      <path d="M37 46 72 46 83 53 74 60 33 59Z" fill="#dce9e9" stroke="none"/>
+      <path d="M37 66H72 M45 72H67" fill="none" stroke="#526774" stroke-width="2"/>
+      <circle cx="40" cy="73" r="5" fill="#31444e"/><circle cx="40" cy="73" r="1.5" fill="#e9ac4a" stroke="none"/>
+      <circle cx="84" cy="72" r="5" fill="#31444e"/><circle cx="84" cy="72" r="1.5" fill="#e9ac4a" stroke="none"/>
+      <path d="M79 53 84 36 98 33 112 41 119 51 120 62 109 69 91 65 85 59Z" fill="#a4bcc6"/>
+      <path d="M86 39 85 23 97 34 M102 36 107 25 112 42" fill="#dce9e9"/>
+      <path d="M91 44 109 44 118 51 116 56 95 54 89 49Z" fill="#263a46"/>
+      <path d="m98 48 14 2" stroke="#76e5ed" stroke-width="3"/>
+      <path d="M96 60 120 59 118 66 109 70 98 66Z" fill="#dce9e9"/>
+      <path d="M115 57 121 58 120 62 115 61Z" fill="#15262f" stroke="none"/>
+      <path d="M45 44 45 60 70 60 70 44" fill="#3b505c"/>
+      <path d="M42 43H73V51H42Z" fill="#e9ac4a"/>
+      <path d="M51 44V50 M63 44V50" stroke="#f4ddb0" stroke-width="2"/>
+      <path d="M29 58H39V68H29Z" fill="#425a66"/><path d="M31 61H37" stroke="#76e5ed" stroke-width="2"/>
+    </g>
+  </g>
+</svg>
+
+<svg x="730" y="160" width="158" height="158" viewBox="0 0 128 128">
+  <!-- Medirunner, east -->
+<!-- Medirunner, east. White and red-cross ambulance livery, tail siren; cyan optics. West mirrors east in game. -->
+  <g stroke="#17232c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <g>
+      <path d="M38 67 32 83 36 103 48 103 43 83 51 69" fill="#5c6871"/>
+    </g>
+    <g>
+      <path d="M76 66 70 85 77 103 89 103 82 83 88 68" fill="#5c6871"/>
+    </g>
+    <g>
+      <path d="M35 70 31 86 39 104 34 108 51 108 50 101 42 84 49 72" fill="#9aa5ae"/>
+      <path d="M38 89 44 100" stroke="#d7263d" stroke-width="5"/>
+      <circle cx="37" cy="86" r="5" fill="#31444e"/><circle cx="37" cy="86" r="1.5" fill="#d7263d" stroke="none"/>
+    </g>
+    <g>
+      <path d="M77 69 75 87 85 102 81 108 99 108 97 100 87 84 90 70" fill="#9aa5ae"/>
+      <path d="M81 91 89 101" stroke="#d7263d" stroke-width="5"/>
+      <circle cx="80" cy="86" r="5" fill="#31444e"/><circle cx="80" cy="86" r="1.5" fill="#d7263d" stroke="none"/>
+    </g>
+    <g>
+      <path d="M29 62 17 52 15 38 21 35 24 48 36 53" fill="#9aa5ae"/>
+      <path d="M12 33H24L23 38H13Z" fill="#3a444c"/><path d="M13 33C13 24 23 24 23 33Z" fill="#d7263d"/><path d="M16 29q1-2 3-2" stroke="#ffd0d5" stroke-width="2" fill="none"/>
+      <path d="M27 53 40 44 75 44 90 54 87 76 39 79 25 69Z" fill="#e2e6e9"/>
+      <path d="M37 46 72 46 83 53 74 60 33 59Z" fill="#fdfdfb" stroke="none"/>
+      <path d="M47 72H78" stroke="#d7263d" stroke-width="4"/>
+      <circle cx="40" cy="73" r="5" fill="#31444e"/><circle cx="40" cy="73" r="1.5" fill="#d7263d" stroke="none"/>
+      <circle cx="84" cy="72" r="5" fill="#31444e"/><circle cx="84" cy="72" r="1.5" fill="#d7263d" stroke="none"/>
+      <path d="M79 53 84 36 98 33 112 41 119 51 120 62 109 69 91 65 85 59Z" fill="#e2e6e9"/>
+      <path d="M86 39 85 23 97 34 M102 36 107 25 112 42" fill="#fdfdfb"/>
+      <path d="M91 44 109 44 118 51 116 56 95 54 89 49Z" fill="#263a46"/>
+      <path d="m98 48 14 2" stroke="#76e5ed" stroke-width="3"/>
+      <path d="M96 60 120 59 118 66 109 70 98 66Z" fill="#fdfdfb"/>
+      <path d="M115 57 121 58 120 62 115 61Z" fill="#15262f" stroke="none"/>
+      <path d="M38 43 68 43 73 49 73 67 38 67Z" fill="#fdfdfb"/>
+      <path d="M50 47H59V52H64V59H59V64H50V59H45V52H50Z" fill="#d7263d" stroke="none"/>
+      <path d="M31 49H37V65H31Z M74 49H80V65H74Z" fill="#d7263d"/>
+    </g>
+  </g>
+</svg>
+
+<svg x="862" y="170" width="148" height="148" viewBox="0 0 128 128">
+  <!-- Combatdog Tier 1, east -->
+<defs>
+    <!-- Woodland camo, tiled in sprite pixels: olive base, dark green and khaki blobs, black streaks. -->
+    <pattern patternUnits="userSpaceOnUse" width="48" height="48">
+      <rect width="48" height="48" fill="#5f6c3b"/>
+      <path d="M1 7c6-6 16-4 18 3s-5 11-11 9S-4 12 1 7Z M27 23c8-4 18 0 17 8s-11 9-16 6-9-10-1-14Z M5 34c5-3 12 0 11 6s-9 7-12 3-4-7 1-9Z" fill="#3a4526"/>
+      <path d="M21 2c6-2 12 2 11 6s-8 6-12 3-4-8 1-9Z M9 20c5-3 11-1 11 3s-7 7-10 4-4-5-1-7Z M33 39c5-2 10 0 10 4s-7 5-10 3-3-5 0-7Z" fill="#9a9460"/>
+      <path d="M35 5c4-1 9 2 7 6s-8 2-9 0 0-5 2-6Z M16 28c3-1 8 1 7 4s-6 4-8 1-1-4 1-5Z M1 43c4-1 7 0 7 2s-5 3-7 1Z M40 18c2-1 5 0 4 2s-4 2-5 0Z" fill="#22261a"/>
+    </pattern>
+    <!-- The same blobs a shade lighter, for the armor plates. -->
+    <pattern patternUnits="userSpaceOnUse" width="48" height="48" patternTransform="translate(17 9)">
+      <rect width="48" height="48" fill="#76834a"/>
+      <path d="M1 7c6-6 16-4 18 3s-5 11-11 9S-4 12 1 7Z M27 23c8-4 18 0 17 8s-11 9-16 6-9-10-1-14Z M5 34c5-3 12 0 11 6s-9 7-12 3-4-7 1-9Z" fill="#4c5a31"/>
+      <path d="M21 2c6-2 12 2 11 6s-8 6-12 3-4-8 1-9Z M9 20c5-3 11-1 11 3s-7 7-10 4-4-5-1-7Z M33 39c5-2 10 0 10 4s-7 5-10 3-3-5 0-7Z" fill="#b0a873"/>
+      <path d="M35 5c4-1 9 2 7 6s-8 2-9 0 0-5 2-6Z M16 28c3-1 8 1 7 4s-6 4-8 1-1-4 1-5Z M1 43c4-1 7 0 7 2s-5 3-7 1Z M40 18c2-1 5 0 4 2s-4 2-5 0Z" fill="#2c3121"/>
+    </pattern>
+  </defs>
+  <!-- Combatdog, east. Green woodland camo, olive plates; cyan optics; 1 tier bars. West mirrors east in game. -->
+  <g stroke="#17232c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <g>
+      <path d="M38 67 32 83 36 103 48 103 43 83 51 69" fill="#30361f"/>
+    </g>
+    <g>
+      <path d="M76 66 70 85 77 103 89 103 82 83 88 68" fill="#30361f"/>
+    </g>
+    <g>
+      <path d="M35 70 31 86 39 104 34 108 51 108 50 101 42 84 49 72" fill="#56603a"/>
+      <path d="M38 89 44 100" stroke="#7b8148" stroke-width="5"/>
+      <circle cx="37" cy="86" r="5" fill="#262a1b"/><circle cx="37" cy="86" r="1.5" fill="#f19155" stroke="none"/>
+      <path d="M38 105 36 111 M43 105 43 111 M48 105 50 111" stroke="#7b8148" stroke-width="2"/>
+    </g>
+    <g>
+      <path d="M77 69 75 87 85 102 81 108 99 108 97 100 87 84 90 70" fill="#56603a"/>
+      <path d="M81 91 89 101" stroke="#7b8148" stroke-width="5"/>
+      <circle cx="80" cy="86" r="5" fill="#262a1b"/><circle cx="80" cy="86" r="1.5" fill="#f19155" stroke="none"/>
+      <path d="M86 105 84 111 M91 105 91 111 M96 105 99 111" stroke="#7b8148" stroke-width="2"/>
+    </g>
+    <g>
+      <path d="M29 62 17 52 15 38 21 35 24 48 36 53" fill="#454e2c"/>
+      <circle cx="18" cy="36" r="4" fill="#f19155"/>
+      <path d="M27 53 40 44 75 44 90 54 87 76 39 79 25 69Z" fill="url(#camo)"/>
+      <path d="M37 46 72 46 83 53 74 60 33 59Z" fill="url(#camoLight)" stroke="none"/>
+      <path d="M37 66H72 M45 72H67" fill="none" stroke="#2f3520" stroke-width="2"/>
+      <circle cx="40" cy="73" r="5" fill="#262a1b"/><circle cx="40" cy="73" r="1.5" fill="#f19155" stroke="none"/>
+      <circle cx="84" cy="72" r="5" fill="#262a1b"/><circle cx="84" cy="72" r="1.5" fill="#f19155" stroke="none"/>
+      <path d="M79 53 84 36 98 33 112 41 119 51 120 62 109 69 91 65 85 59Z" fill="url(#camo)"/>
+      <path d="M86 39 85 23 97 34 M102 36 107 25 112 42" fill="#7b8148"/>
+      <path d="M91 44 109 44 118 51 116 56 95 54 89 49Z" fill="#263a46"/>
+      <path d="m98 48 14 2" stroke="#76e5ed" stroke-width="3"/>
+      <path d="M96 60 120 59 118 66 109 70 98 66Z" fill="#7b8148"/>
+      <path d="M115 57 121 58 120 62 115 61Z" fill="#15262f" stroke="none"/>
+      <path d="M30 51 42 42 76 42 88 51 78 60 39 60Z" fill="url(#camoLight)"/>
+      <path d="M40 50H65" stroke="#f19155" stroke-width="4"/>
+      <path d="M47 65v5" stroke="#f19155" stroke-width="3"/>
+    </g>
+  </g>
+</svg>
+
+<svg x="980" y="158" width="160" height="160" viewBox="0 0 128 128">
+  <!-- Combatdog Tier 3, east -->
+<!-- CombatdogThree, east. Black chassis, silver plates; cyan optics; 3 tier bars. West mirrors east in game. -->
+  <g stroke="#17232c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <g>
+      <path d="M38 67 32 83 36 103 48 103 43 83 51 69" fill="#131518"/>
+    </g>
+    <g>
+      <path d="M76 66 70 85 77 103 89 103 82 83 88 68" fill="#131518"/>
+    </g>
+    <g>
+      <path d="M35 70 31 86 39 104 34 108 51 108 50 101 42 84 49 72" fill="#2b3036"/>
+      <path d="M38 89 44 100" stroke="#c3cad1" stroke-width="5"/>
+      <circle cx="37" cy="86" r="5" fill="#0f1113"/><circle cx="37" cy="86" r="1.5" fill="#ee9851" stroke="none"/>
+      <path d="M38 105 36 111 M43 105 43 111 M48 105 50 111" stroke="#c3cad1" stroke-width="2"/>
+    </g>
+    <g>
+      <path d="M77 69 75 87 85 102 81 108 99 108 97 100 87 84 90 70" fill="#2b3036"/>
+      <path d="M81 91 89 101" stroke="#c3cad1" stroke-width="5"/>
+      <circle cx="80" cy="86" r="5" fill="#0f1113"/><circle cx="80" cy="86" r="1.5" fill="#ee9851" stroke="none"/>
+      <path d="M86 105 84 111 M91 105 91 111 M96 105 99 111" stroke="#c3cad1" stroke-width="2"/>
+    </g>
+    <g>
+      <path d="M29 62 17 52 15 38 21 35 24 48 36 53" fill="#2b3036"/>
+      <circle cx="18" cy="36" r="4" fill="#ee9851"/>
+      <path d="M27 53 40 44 75 44 90 54 87 76 39 79 25 69Z" fill="#1d2125"/>
+      <path d="M37 46 72 46 83 53 74 60 33 59Z" fill="#2a2f35" stroke="none"/>
+      <path d="M37 66H72 M45 72H67" fill="none" stroke="#7d868f" stroke-width="2"/>
+      <circle cx="40" cy="73" r="5" fill="#0f1113"/><circle cx="40" cy="73" r="1.5" fill="#ee9851" stroke="none"/>
+      <circle cx="84" cy="72" r="5" fill="#0f1113"/><circle cx="84" cy="72" r="1.5" fill="#ee9851" stroke="none"/>
+      <path d="M79 53 84 36 98 33 112 41 119 51 120 62 109 69 91 65 85 59Z" fill="#1d2125"/>
+      <path d="M86 39 85 23 97 34 M102 36 107 25 112 42" fill="#c3cad1"/>
+      <path d="M91 44 109 44 118 51 116 56 95 54 89 49Z" fill="#263a46"/>
+      <path d="m98 48 14 2" stroke="#76e5ed" stroke-width="3"/>
+      <path d="M96 60 120 59 118 66 109 70 98 66Z" fill="#c3cad1"/>
+      <path d="M115 57 121 58 120 62 115 61Z" fill="#15262f" stroke="none"/>
+      <path d="M30 51 42 42 76 42 88 51 78 60 39 60Z" fill="#353b42" stroke="#c3cad1" stroke-width="2.5"/>
+      <path d="M40 50H65" stroke="#ee9851" stroke-width="4"/>
+      <path d="M52 39 57 34 70 34 74 39 72 46 53 46Z" fill="#2b3036"/>
+      <path d="M58 37H68" stroke="#ee9851" stroke-width="3"/>
+      <path d="M27 50 32 43 39 47 39 68 29 69Z M73 58 86 54 90 63 84 73 72 70Z" fill="#1d2125"/>
+      <path d="M29 53H36 M29 58H36" stroke="#e2e6ea" stroke-width="2"/>
+      <path d="M47 65v5" stroke="#ee9851" stroke-width="3"/>
+      <path d="M53 65v5" stroke="#ee9851" stroke-width="3"/>
+      <path d="M59 65v5" stroke="#ee9851" stroke-width="3"/>
+    </g>
+  </g>
+</svg>
+
+<svg x="1098" y="146" width="172" height="172" viewBox="0 0 128 128">
+  <!-- Combatdog Tier 4, east -->
+<!-- CombatdogFour, east. Black chassis, silver plates; cyan optics; 4 tier bars. West mirrors east in game. -->
+  <g stroke="#17232c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <g>
+      <path d="M38 67 32 83 36 103 48 103 43 83 51 69" fill="#131518"/>
+    </g>
+    <g>
+      <path d="M76 66 70 85 77 103 89 103 82 83 88 68" fill="#131518"/>
+    </g>
+    <g>
+      <path d="M35 70 31 86 39 104 34 108 51 108 50 101 42 84 49 72" fill="#2b3036"/>
+      <path d="M38 89 44 100" stroke="#c3cad1" stroke-width="5"/>
+      <circle cx="37" cy="86" r="5" fill="#0f1113"/><circle cx="37" cy="86" r="1.5" fill="#ffc169" stroke="none"/>
+      <path d="M38 105 36 111 M43 105 43 111 M48 105 50 111" stroke="#c3cad1" stroke-width="2"/>
+    </g>
+    <g>
+      <path d="M77 69 75 87 85 102 81 108 99 108 97 100 87 84 90 70" fill="#2b3036"/>
+      <path d="M81 91 89 101" stroke="#c3cad1" stroke-width="5"/>
+      <circle cx="80" cy="86" r="5" fill="#0f1113"/><circle cx="80" cy="86" r="1.5" fill="#ffc169" stroke="none"/>
+      <path d="M86 105 84 111 M91 105 91 111 M96 105 99 111" stroke="#c3cad1" stroke-width="2"/>
+    </g>
+    <g>
+      <path d="M29 62 17 52 15 38 21 35 24 48 36 53" fill="#2b3036"/>
+      <circle cx="18" cy="36" r="4" fill="#ffc169"/>
+      <path d="M27 53 40 44 75 44 90 54 87 76 39 79 25 69Z" fill="#1d2125"/>
+      <path d="M37 46 72 46 83 53 74 60 33 59Z" fill="#2a2f35" stroke="none"/>
+      <path d="M37 66H72 M45 72H67" fill="none" stroke="#7d868f" stroke-width="2"/>
+      <circle cx="40" cy="73" r="5" fill="#0f1113"/><circle cx="40" cy="73" r="1.5" fill="#ffc169" stroke="none"/>
+      <circle cx="84" cy="72" r="5" fill="#0f1113"/><circle cx="84" cy="72" r="1.5" fill="#ffc169" stroke="none"/>
+      <path d="M79 53 84 36 98 33 112 41 119 51 120 62 109 69 91 65 85 59Z" fill="#1d2125"/>
+      <path d="M86 39 85 23 97 34 M102 36 107 25 112 42" fill="#c3cad1"/>
+      <path d="M91 44 109 44 118 51 116 56 95 54 89 49Z" fill="#263a46"/>
+      <path d="m98 48 14 2" stroke="#76e5ed" stroke-width="3"/>
+      <path d="M96 60 120 59 118 66 109 70 98 66Z" fill="#c3cad1"/>
+      <path d="M115 57 121 58 120 62 115 61Z" fill="#15262f" stroke="none"/>
+      <path d="M30 51 42 42 76 42 88 51 78 60 39 60Z" fill="#353b42" stroke="#c3cad1" stroke-width="2.5"/>
+      <path d="M40 50H65" stroke="#ffc169" stroke-width="4"/>
+      <path d="M52 39 57 34 70 34 74 39 72 46 53 46Z" fill="#2b3036"/>
+      <path d="M58 37H68" stroke="#ffc169" stroke-width="3"/>
+      <path d="M27 50 32 43 39 47 39 68 29 69Z M73 58 86 54 90 63 84 73 72 70Z" fill="#1d2125"/>
+      <path d="M29 53H36 M29 58H36" stroke="#e2e6ea" stroke-width="2"/>
+      <path d="M74 55 81 49 91 52 95 63 85 76 72 72Z" fill="#353b42" stroke="#c3cad1" stroke-width="2.5"/>
+      <path d="M43 41 47 29 60 27 73 32 77 41Z" fill="#1d2125"/>
+      <path d="M49 32V39 M55 31V39 M61 31V39 M67 33V39" stroke="#8e979f" stroke-width="2"/>
+      <path d="M81 56 86 54 89 60 85 64Z" fill="#ffc169" stroke="none"/>
+      <path d="M47 65v5" stroke="#ffc169" stroke-width="3"/>
+      <path d="M53 65v5" stroke="#ffc169" stroke-width="3"/>
+      <path d="M59 65v5" stroke="#ffc169" stroke-width="3"/>
+      <path d="M65 65v5" stroke="#ffc169" stroke-width="3"/>
+    </g>
+  </g>
+</svg>
+
+</svg>
