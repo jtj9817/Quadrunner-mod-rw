@@ -21,6 +21,7 @@ environment (defaults):
   DEMO_SPEED=Normal        game speed during the scenario (Normal, Fast, Superfast); passed to the game as
                            QR_DEMO_SPEED, which Scenario.cs reads
   DEMO_ZOOM=14             camera root size (smaller is closer); passed as QR_DEMO_ZOOM
+  DEMO_MAXZOOM=           widest camera root size (empty: twice DEMO_ZOOM); subjects beyond it leave the shot
   DEMO_SCREEN=1280x720     test instance window while recording (as QR_SCREEN); Unity renders 1280x720 here
                            whatever the window size, so a smaller screen captures only the view's top-left corner
   DEMO_RENDER_THREADS=16   llvmpipe threads while recording (as QR_RENDER_THREADS)
@@ -36,7 +37,7 @@ EOF
 (( $# >= 2 )) || { usage >&2; exit 1; }
 
 name="$1" out="$2" caption="${3:-}"
-export QR_DEMO_SPEED="${DEMO_SPEED:-Normal}" QR_DEMO_ZOOM="${DEMO_ZOOM:-14}"
+export QR_DEMO_SPEED="${DEMO_SPEED:-Normal}" QR_DEMO_ZOOM="${DEMO_ZOOM:-14}" QR_DEMO_MAXZOOM="${DEMO_MAXZOOM:-}"
 export QR_SCREEN="${DEMO_SCREEN:-1280x720}" QR_RENDER_THREADS="${DEMO_RENDER_THREADS:-16}"
 speedup="${DEMO_SPEEDUP:-1}" skip="${DEMO_SKIP:-0}" max="${DEMO_MAX:-}" fps="${DEMO_FPS:-12}" width="${DEMO_WIDTH:-800}"
 font="${DEMO_FONT:-/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf}"

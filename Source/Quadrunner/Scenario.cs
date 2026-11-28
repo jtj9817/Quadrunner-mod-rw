@@ -23,7 +23,7 @@ namespace Quadrunner
         /// <summary>
         /// Demo capture (tools/record-demo.sh), off unless the game was started with QR_DEMO_SPEED (Normal, Fast or
         /// Superfast): the UI is hidden, an unpaused scenario plays at that speed and the camera follows its tracked
-        /// pawns, no closer than QR_DEMO_ZOOM (default 14). Presentation only: steps count ticks, and a scenario's own
+        /// pawns, no closer than QR_DEMO_ZOOM (default 14) and no wider than QR_DEMO_MAXZOOM (default twice that). Presentation only: steps count ticks, and a scenario's own
         /// pauses (for its captures) and framing while paused are left alone.
         /// </summary>
         public static readonly TimeSpeed? DemoSpeed =
@@ -33,6 +33,10 @@ namespace Quadrunner
         private static readonly float DemoZoom =
             float.TryParse(Environment.GetEnvironmentVariable("QR_DEMO_ZOOM") ?? "", System.Globalization.NumberStyles.Float,
                 System.Globalization.CultureInfo.InvariantCulture, out float zoom) ? zoom : 14f;
+
+        private static readonly float DemoMaxZoom = Mathf.Max(DemoZoom,
+            float.TryParse(Environment.GetEnvironmentVariable("QR_DEMO_MAXZOOM") ?? "", System.Globalization.NumberStyles.Float,
+                System.Globalization.CultureInfo.InvariantCulture, out float max) ? max : Mathf.Min(DemoZoom * 2f, 40f));
 
         // The demo camera's smoothed position and root size, and the shot it eases toward; null until it frames something.
         private static Vector3? demoPos;
@@ -264,20 +268,38 @@ namespace Quadrunner
                 subjects = things.Where(t => t is Building_Stable).ToList();
             if (subjects.Count == 0)
                 return;
-            float minX = subjects.Min(t => t.DrawPos.x), maxX = subjects.Max(t => t.DrawPos.x);
-            float minZ = subjects.Min(t => t.DrawPos.z), maxZ = subjects.Max(t => t.DrawPos.z);
             // The root size is half the view's height in cells; keep three cells to spare around the subjects.
             float aspect = (float)UI.screenWidth / Math.Max(1, UI.screenHeight);
+            float minX = 0f, maxX = 0f, minZ = 0f, maxZ = 0f;
             float Need(Vector3 c) => Mathf.Max(Mathf.Max(maxZ - c.z, c.z - minZ) + 3f, Mathf.Max(maxX - c.x, c.x - minX) / aspect + 3f);
+            // When they don't all fit within QR_DEMO_MAXZOOM, keep the subjects nearest the current shot (at first the
+            // stable) that do, and let the others leave it: a far survey trip shouldn't shrink everything to specks.
+            Vector3 anchor = demoPos != null ? demoGoal
+                : things.OfType<Building_Stable>().FirstOrDefault()?.DrawPos ?? subjects[0].DrawPos;
+            var kept = new List<Vector3>();
+            foreach (Vector3 p in subjects.Select(t => t.DrawPos).OrderBy(p => (p.x - anchor.x) * (p.x - anchor.x) + (p.z - anchor.z) * (p.z - anchor.z)))
+            {
+                float x0 = minX, x1 = maxX, z0 = minZ, z1 = maxZ;
+                minX = kept.Count == 0 ? p.x : Mathf.Min(minX, p.x);
+                maxX = kept.Count == 0 ? p.x : Mathf.Max(maxX, p.x);
+                minZ = kept.Count == 0 ? p.z : Mathf.Min(minZ, p.z);
+                maxZ = kept.Count == 0 ? p.z : Mathf.Max(maxZ, p.z);
+                if (kept.Count > 0 && Need(new Vector3((minX + maxX) / 2f, 0f, (minZ + maxZ) / 2f)) > DemoMaxZoom)
+                {
+                    (minX, maxX, minZ, maxZ) = (x0, x1, z0, z1);
+                    continue;
+                }
+                kept.Add(p);
+            }
             var center = new Vector3((minX + maxX) / 2f, 0f, (minZ + maxZ) / 2f);
-            float fit = Mathf.Clamp(Need(center), DemoZoom, 40f);
+            float fit = Mathf.Clamp(Need(center), DemoZoom, DemoMaxZoom);
             // A new shot only when a subject would leave the current one or it is far too wide: a still camera keeps
             // most pixels unchanged between frames, which keeps the GIF small.
             bool first = demoPos == null;
             if (first || Need(demoGoal) > demoGoalSize || fit < demoGoalSize * 0.6f)
             {
                 demoGoal = center;
-                demoGoalSize = Mathf.Min(fit * 1.15f, 40f);
+                demoGoalSize = Mathf.Min(fit * 1.15f, DemoMaxZoom);
             }
             if (first)
             {
