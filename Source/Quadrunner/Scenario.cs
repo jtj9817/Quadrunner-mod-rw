@@ -292,7 +292,8 @@ namespace Quadrunner
                 demoSize = Mathf.Lerp(demoSize, demoGoalSize, k);
             }
             else
-                return;
+                demoPos = demoGoal;
+            // Every unpaused frame, so a scenario's own unpaused framing doesn't stick.
             Find.CameraDriver.SetRootPosAndSize(demoPos.Value, demoSize);
         }
 
