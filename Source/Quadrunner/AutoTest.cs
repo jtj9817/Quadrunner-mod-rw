@@ -124,7 +124,10 @@ namespace Quadrunner
                 case "run":
                     lock (eventLock)
                         reportedErrors.Clear();
-                    Scenarios.RunAll(arg, testSaveLoad: true, (passed, verdicts) =>
+                    // A demo capture plays live (no save/reload steps, so no loading screen in the GIF) in daylight.
+                    if (Scenario.DemoSpeed != null)
+                        DemoDaylight(Find.CurrentMap);
+                    Scenarios.RunAll(arg, testSaveLoad: Scenario.DemoSpeed == null, (passed, verdicts) =>
                         Event("result", ("id", id), ("passed", passed), ("total", verdicts.Count), ("verdicts", verdicts)));
                     break;
                 case "restart":
@@ -149,6 +152,24 @@ namespace Quadrunner
                     Event("unknown", ("id", id), ("command", text));
                     break;
             }
+        }
+
+        /// <summary>
+        /// Demo capture only (tools/record-demo.sh): skips ahead to 10:00 and clears the weather, so a recording is never
+        /// dark or rainy, and stops plants swaying and explosions shaking the camera, both of which change every pixel of
+        /// a frame and bloat a GIF (in memory; the test profile's prefs are rewritten at each launch anyway).
+        /// </summary>
+        private static void DemoDaylight(Map map)
+        {
+            if (map == null)
+                return;
+            int ahead = (10 * GenDate.TicksPerHour - GenLocalDate.DayTick(map) + GenDate.TicksPerDay) % GenDate.TicksPerDay;
+            Find.TickManager.DebugSetTicksGame(Find.TickManager.TicksGame + ahead);
+            map.weatherManager.curWeather = map.weatherManager.lastWeather = WeatherDefOf.Clear;
+            map.weatherManager.curWeatherAge = 4000;
+            Prefs.PlantWindSway = false;
+            Prefs.ScreenShakeIntensity = 0f;
+            QR.Log($"autotest: demo, skipped {ahead} ticks to 10:00, weather clear");
         }
 
         /// <summary>Watchdog self-test (autotest.py hang): blocks the main thread for good.</summary>

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace Quadrunner
@@ -18,6 +19,24 @@ namespace Quadrunner
 
         /// <summary>Ultrafast when true (the default), otherwise normal speed.</summary>
         public static bool fast = true;
+
+        /// <summary>
+        /// Demo capture (tools/record-demo.sh), off unless the game was started with QR_DEMO_SPEED (Normal, Fast or
+        /// Superfast): the UI is hidden, an unpaused scenario plays at that speed and the camera follows its tracked
+        /// pawns, no closer than QR_DEMO_ZOOM (default 14). Presentation only: steps count ticks, and a scenario's own
+        /// pauses (for its captures) and framing while paused are left alone.
+        /// </summary>
+        public static readonly TimeSpeed? DemoSpeed =
+            Enum.TryParse(Environment.GetEnvironmentVariable("QR_DEMO_SPEED") ?? "", out TimeSpeed demo) && demo != TimeSpeed.Paused
+                ? demo : (TimeSpeed?)null;
+
+        private static readonly float DemoZoom =
+            float.TryParse(Environment.GetEnvironmentVariable("QR_DEMO_ZOOM") ?? "", System.Globalization.NumberStyles.Float,
+                System.Globalization.CultureInfo.InvariantCulture, out float zoom) ? zoom : 14f;
+
+        // The demo camera's smoothed position and root size; null until it first frames something.
+        private static Vector3? demoPos;
+        private static float demoSize;
 
         private static Scenario current;
 
@@ -178,7 +197,12 @@ namespace Quadrunner
             DebugSettings.enableStoryteller = false;
             RefreshColonists();
             Resume();
-            QR.Log($"SCENARIO {name}: start ({(fast ? "Ultrafast" : "normal speed")}), {steps.Count} steps, timeout {timeoutTicks} ticks");
+            if (DemoSpeed != null)
+            {
+                Find.UIRoot.screenshotMode.Active = true;
+                demoPos = null;
+            }
+            QR.Log($"SCENARIO {name}: start ({(DemoSpeed != null ? $"demo, {DemoSpeed}" : fast ? "Ultrafast" : "normal speed")}), {steps.Count} steps, timeout {timeoutTicks} ticks");
         }
 
         /// <summary>
@@ -203,7 +227,7 @@ namespace Quadrunner
         /// </summary>
         public static bool Resume()
         {
-            TimeSpeed speed = fast ? TimeSpeed.Ultrafast : TimeSpeed.Normal;
+            TimeSpeed speed = DemoSpeed ?? (fast ? TimeSpeed.Ultrafast : TimeSpeed.Normal);
             Find.TickManager.CurTimeSpeed = speed;
             return Find.TickManager.CurTimeSpeed == speed;
         }
@@ -213,6 +237,50 @@ namespace Quadrunner
         {
             if (current != null && AutoTest.MapReady)
                 current.Check();
+            if (DemoSpeed != null && current != null && AutoTest.MapReady)
+                current.DemoCamera();
+        }
+
+        /// <summary>
+        /// Demo mode only: while the game runs, holds it at <see cref="DemoSpeed"/> and eases the camera onto the
+        /// scenario's spawned tracked pawns and corpses (stables when there are none). While paused it does nothing, so
+        /// a capture's own framing stays, and the next unpaused frame continues from there.
+        /// </summary>
+        private void DemoCamera()
+        {
+            TickManager ticks = Find.TickManager;
+            if (ticks.Paused)
+            {
+                demoPos = null;
+                return;
+            }
+            if (ticks.CurTimeSpeed != DemoSpeed.Value)
+                ticks.CurTimeSpeed = DemoSpeed.Value;
+            List<Thing> things = tracked.Select(ById).Where(t => t != null && t.Spawned).ToList();
+            List<Thing> subjects = things.Where(t => t is Pawn || t is Corpse).ToList();
+            if (subjects.Count == 0)
+                subjects = things.Where(t => t is Building_Stable).ToList();
+            if (subjects.Count == 0)
+                return;
+            float minX = subjects.Min(t => t.DrawPos.x), maxX = subjects.Max(t => t.DrawPos.x);
+            float minZ = subjects.Min(t => t.DrawPos.z), maxZ = subjects.Max(t => t.DrawPos.z);
+            var target = new Vector3((minX + maxX) / 2f, 0f, (minZ + maxZ) / 2f);
+            // The root size is half the view's height in cells; keep two cells to spare around the subjects.
+            float aspect = (float)UI.screenWidth / Math.Max(1, UI.screenHeight);
+            float size = Mathf.Clamp(Mathf.Max((maxZ - minZ) / 2f + 2f, (maxX - minX) / 2f / aspect + 2f), DemoZoom, 40f);
+            if (demoPos == null)
+            {
+                demoPos = target;
+                demoSize = size;
+            }
+            else
+            {
+                // About a second to settle; a slow, steady camera also keeps the GIF small.
+                float k = 1f - Mathf.Exp(-2.5f * UnityEngine.Time.unscaledDeltaTime);
+                demoPos = Vector3.Lerp(demoPos.Value, target, k);
+                demoSize = Mathf.Lerp(demoSize, size, k);
+            }
+            Find.CameraDriver.SetRootPosAndSize(demoPos.Value, demoSize);
         }
 
         private void Check()
