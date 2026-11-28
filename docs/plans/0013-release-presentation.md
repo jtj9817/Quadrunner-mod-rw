@@ -26,7 +26,7 @@ A polished GitHub landing page for the v0.2.0 release: demo GIFs recorded from t
 
 - [x] `Art/Docs/banner.svg` exported to `docs/banner.png` (about 1280×400), derived only from the mod's own art
 - [x] README rewritten as a landing page; every number traced to Defs or C#; every link, anchor and image path resolves
-- [ ] `tools/package.sh` ships README, LICENSE and the README images; lint clean
+- [x] `tools/package.sh` ships README, LICENSE and the README images; lint clean (`38e568a.20261128T232326Z`, 0 problems, 0 warnings; no pkg-run, by request)
 
 ## Open questions
 
