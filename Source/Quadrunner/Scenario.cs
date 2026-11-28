@@ -34,9 +34,11 @@ namespace Quadrunner
             float.TryParse(Environment.GetEnvironmentVariable("QR_DEMO_ZOOM") ?? "", System.Globalization.NumberStyles.Float,
                 System.Globalization.CultureInfo.InvariantCulture, out float zoom) ? zoom : 14f;
 
-        // The demo camera's smoothed position and root size; null until it first frames something.
+        // The demo camera's smoothed position and root size, and the shot it eases toward; null until it frames something.
         private static Vector3? demoPos;
         private static float demoSize;
+        private static Vector3 demoGoal;
+        private static float demoGoalSize;
 
         private static Scenario current;
 
@@ -264,22 +266,33 @@ namespace Quadrunner
                 return;
             float minX = subjects.Min(t => t.DrawPos.x), maxX = subjects.Max(t => t.DrawPos.x);
             float minZ = subjects.Min(t => t.DrawPos.z), maxZ = subjects.Max(t => t.DrawPos.z);
-            var target = new Vector3((minX + maxX) / 2f, 0f, (minZ + maxZ) / 2f);
-            // The root size is half the view's height in cells; keep two cells to spare around the subjects.
+            // The root size is half the view's height in cells; keep three cells to spare around the subjects.
             float aspect = (float)UI.screenWidth / Math.Max(1, UI.screenHeight);
-            float size = Mathf.Clamp(Mathf.Max((maxZ - minZ) / 2f + 2f, (maxX - minX) / 2f / aspect + 2f), DemoZoom, 40f);
-            if (demoPos == null)
+            float Need(Vector3 c) => Mathf.Max(Mathf.Max(maxZ - c.z, c.z - minZ) + 3f, Mathf.Max(maxX - c.x, c.x - minX) / aspect + 3f);
+            var center = new Vector3((minX + maxX) / 2f, 0f, (minZ + maxZ) / 2f);
+            float fit = Mathf.Clamp(Need(center), DemoZoom, 40f);
+            // A new shot only when a subject would leave the current one or it is far too wide: a still camera keeps
+            // most pixels unchanged between frames, which keeps the GIF small.
+            bool first = demoPos == null;
+            if (first || Need(demoGoal) > demoGoalSize || fit < demoGoalSize * 0.6f)
             {
-                demoPos = target;
-                demoSize = size;
+                demoGoal = center;
+                demoGoalSize = Mathf.Min(fit * 1.15f, 40f);
+            }
+            if (first)
+            {
+                demoPos = demoGoal;
+                demoSize = demoGoalSize;
+            }
+            else if ((demoPos.Value - demoGoal).sqrMagnitude > 0.0025f || Mathf.Abs(demoSize - demoGoalSize) > 0.05f)
+            {
+                // About a second to settle on the new shot.
+                float k = 1f - Mathf.Exp(-3f * UnityEngine.Time.unscaledDeltaTime);
+                demoPos = Vector3.Lerp(demoPos.Value, demoGoal, k);
+                demoSize = Mathf.Lerp(demoSize, demoGoalSize, k);
             }
             else
-            {
-                // About a second to settle; a slow, steady camera also keeps the GIF small.
-                float k = 1f - Mathf.Exp(-2.5f * UnityEngine.Time.unscaledDeltaTime);
-                demoPos = Vector3.Lerp(demoPos.Value, target, k);
-                demoSize = Mathf.Lerp(demoSize, size, k);
-            }
+                return;
             Find.CameraDriver.SetRootPosAndSize(demoPos.Value, demoSize);
         }
 

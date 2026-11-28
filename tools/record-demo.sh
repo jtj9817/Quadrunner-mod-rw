@@ -22,7 +22,7 @@ environment (defaults):
                            QR_DEMO_SPEED, which Scenario.cs reads
   DEMO_ZOOM=14             camera root size (smaller is closer); passed as QR_DEMO_ZOOM
   DEMO_SCREEN=960x540      test instance window while recording (as QR_SCREEN)
-  DEMO_RENDER_THREADS=8    llvmpipe threads while recording (as QR_RENDER_THREADS)
+  DEMO_RENDER_THREADS=16   llvmpipe threads while recording (as QR_RENDER_THREADS)
   DEMO_SPEEDUP=1           playback speed-up of the GIF (e.g. 2 doubles the speed)
   DEMO_SKIP=0              seconds of the capture to drop from the start
   DEMO_MAX=                cap the GIF at this many seconds (after speed-up); empty: whole scenario
@@ -36,7 +36,7 @@ EOF
 
 name="$1" out="$2" caption="${3:-}"
 export QR_DEMO_SPEED="${DEMO_SPEED:-Normal}" QR_DEMO_ZOOM="${DEMO_ZOOM:-14}"
-export QR_SCREEN="${DEMO_SCREEN:-960x540}" QR_RENDER_THREADS="${DEMO_RENDER_THREADS:-8}"
+export QR_SCREEN="${DEMO_SCREEN:-960x540}" QR_RENDER_THREADS="${DEMO_RENDER_THREADS:-16}"
 speedup="${DEMO_SPEEDUP:-1}" skip="${DEMO_SKIP:-0}" max="${DEMO_MAX:-}" fps="${DEMO_FPS:-12}" width="${DEMO_WIDTH:-800}"
 font="${DEMO_FONT:-/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf}"
 for t in ffmpeg ffprobe xdotool; do command -v "$t" >/dev/null || die "$t is not installed"; done
@@ -68,7 +68,7 @@ ffmpeg -hide_banner -loglevel error -y -f x11grab -draw_mouse 0 -framerate 30 -v
   -c:v libx264rgb -preset ultrafast -qp 0 "$raw" < /dev/null &
 ff_pid=$!
 wait "$run_pid" && status=0 || status=$?
-sleep 1.5   # the end state (the game pauses on the verdict)
+sleep 0.3   # Quadrunner destroys a scenario's things at its verdict: no end state worth keeping
 kill -INT "$ff_pid"; wait "$ff_pid" || true
 cat "$DEVLOG/demos/$slug.run.log"
 (( status == 0 )) || echo "warning: the run exited $status; check the verdict above before using the GIF" >&2
