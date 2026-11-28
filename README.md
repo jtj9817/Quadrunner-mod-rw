@@ -45,19 +45,19 @@ Hearthline supplies remote settlements with locally serviceable utility, rescue 
 
 ## Demos
 
-Recorded from the mod's built-in test scenarios using [`tools/record-demo.sh`](tools/record-demo.sh), in an isolated test instance with the UI hidden. Clips marked "1.5×" or "2.5×" play faster than recorded (the test instance renders in software, so even normal speed records slower than real time).
+Recorded from the mod's built-in test scenarios using [`tools/record-demo.sh`](tools/record-demo.sh), in an isolated test instance with the UI hidden. Clips marked "1.5×" to "5×" play faster than recorded (the test instance renders in software, so even normal speed records slower than real time).
 
 ### Hauling, construction and cleaning
 
-Two Quadrunners supply a blueprint and frame with steel, carry gold to the stockpile and clean the dirt, then survey further out and haul what they discover (1.5×).
+Two Quadrunners supply a blueprint and frame with steel, carry gold to the stockpile and clean the dirt (1.5×).
 
 ![Two Quadrunners hauling steel to construction, gold to a stockpile and cleaning dirt next to their stable](docs/demos/haul-and-clean.gif)
 
 ### Riding
 
-A colonist mounts a Quadrunner and rides to a destination, dismounting on arrival (2.5×).
+A colonist rides a Quadrunner to a building, hops off at the door and walks in (3×).
 
-![A colonist riding a Quadrunner across open ground and dismounting at the destination](docs/demos/riding.gif)
+![A colonist riding a Quadrunner across open ground and dismounting at a door](docs/demos/riding.gif)
 
 ### Carry home
 
@@ -79,7 +79,7 @@ A Medirunner, tail siren flashing, ducks under a downed colonist, flips them ont
 
 ### Triage
 
-Three colonists are down during a raid, bleeding at different rates; one Medirunner brings the fastest-bleeding to bed first (1.5×).
+Three colonists are down during a raid, bleeding at different rates; one Medirunner brings the fastest-bleeding to bed first (3×).
 
 ![One Medirunner carrying three downed colonists to bed one after another](docs/demos/triage.gif)
 
@@ -97,7 +97,7 @@ A Tier 4 fires braced against its recoil while a Tier 1 pounces on a raider and 
 
 ### Tier 4 arsenal
 
-A Tier 4 engages raiders with its paired charge rifles at range, then its paired chain shotguns up close (1.5×).
+A Tier 4 engages raiders with its paired charge rifles at range, then its paired chain shotguns up close, while its tear gas drifts over the field (5×).
 
 ![A Tier 4 Combatdog shooting raiders with charge rifles, then chain shotguns](docs/demos/tier-4-arsenal.gif)
 
@@ -106,12 +106,6 @@ A Tier 4 engages raiders with its paired charge rifles at range, then its paired
 Four Tier 4s facing a hostile group: tear gas lands on the enemy and smoke on the approach, with at most three dogs popping smoke per window (2.5×).
 
 ![Four Tier 4 Combatdogs launching tear gas at a hostile group and smoke between them](docs/demos/tear-gas-smoke.gif)
-
-### Automatic rebuild
-
-A Combatdog wreck waits at the stable for its delivered steel and plasteel, then the stable rebuilds it with no colonist involved (1.5×).
-
-![A Combatdog wreck beside the stable being rebuilt into a working Combatdog](docs/demos/auto-rebuild.gif)
 
 ## Research, crafting and costs
 

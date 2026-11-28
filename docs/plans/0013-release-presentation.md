@@ -19,15 +19,15 @@ A polished GitHub landing page for the v0.2.0 release: demo GIFs recorded from t
 
 ### P1: Demo GIFs
 
-- [ ] Demo-mode hook built with zero warnings; ordinary runs unaffected (no `QR_DEMO_SPEED`)
-- [ ] Each approved scenario recorded with `tools/record-demo.sh`, its run PASS, frames inspected, under about 8 MB
+- [x] Demo-mode hook built with zero warnings; ordinary runs unaffected (no `QR_DEMO_SPEED`)
+- [x] Each approved scenario recorded with `tools/record-demo.sh`, its run PASS, frames inspected, under about 8 MB (10 of 11 in the README; Stable auto rebuild passed but shows no visible change, so it is parked pending the user; triage is 8.4 MB; runs in `docs/test-runs.md`, 2026-11-28)
 
 ### P2: Artwork and README
 
-- [ ] `Art/Docs/banner.svg` exported to `docs/banner.png` (about 1280×400), derived only from the mod's own art
-- [ ] README rewritten as a landing page; every number traced to Defs or C#; every link, anchor and image path resolves
+- [x] `Art/Docs/banner.svg` exported to `docs/banner.png` (about 1280×400), derived only from the mod's own art
+- [x] README rewritten as a landing page; every number traced to Defs or C#; every link, anchor and image path resolves
 - [ ] `tools/package.sh` ships README, LICENSE and the README images; lint clean
 
 ## Open questions
 
-None.
+- **Stable auto rebuild demo:** the scenario passes, but the rebuilt dog appears docked, so the clip shows no visible change. Drop it, or record a different shot?
